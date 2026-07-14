@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vemula Narayana | Portfolio</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .section {
+            max-width: 1100px;
+            margin: 5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .projects-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+
+        .project-tag {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tech {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .project-card ul {
+            margin-left: 1.25rem;
+            color: var(--text-muted);
+        }
+
+        .project-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            background: var(--surface);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .timeline-details h3 {
+            font-size: 1.15rem;
+            color: var(--text);
+        }
+
+        .timeline-details p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .timeline-meta {
+            text-align: right;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .timeline-score {
+            font-size: 0.9rem;
+            background: #f1f5f9;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.25rem;
+        }
+
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 3rem 1.5rem;
+            margin-top: 5rem;
+        }
+
+        .footer-socials {
+            margin-bottom: 1rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .footer-socials a:hover {
+            color: var(--primary);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .timeline-item {
+                flex-direction: column;
+            }
+            .timeline-meta {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">VN</a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="about">
+        <h1>Vemula Narayana</h1>
+        <p>Electronics & Communication Engineering Graduate specializing in Full-Stack Web Development, embedded systems logic, and digital systems computing.</p>
+        <a href="mailto:vnarayana569@gmail.com" class="btn">Get in Touch</a>
+    </section>
+
+    <section class="section" id="skills">
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Programming</h3>
+                <p>Python, Core Java, C, Verilog HDL, JavaScript (ES6+)</p>
+            </div>
+            <div class="skill-card">
+                <h3>Web Development</h3>
+                <p>HTML5, CSS3, AngularJS</p>
+            </div>
+            <div class="skill-card">
+                <h3>Hardware & Systems</h3>
+                <p>Arduino, Digital Circuit Design, VLSI Flow, Electronics Hardware</p>
+            </div>
+            <div class="skill-card">
+                <h3>Engineering Tools</h3>
+                <p>MATLAB, VS Code, Git/GitHub</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-list">
+            
+            <div class="project-card">
+                <span class="project-tag">Final Year Project</span>
+                <h3>Detection of License Plate through Genetic Algorithm and Neural Networks</h3>
+                <div class="project-tech">Image Processing & Artificial Intelligence</div>
+                <ul>
+                    <li>Developed an automated license plate recognition system by combining genetic algorithms for localization and neural networks for character recognition.</li>
+                    <li>Optimized image processing workflows and algorithmic efficiency to improve detection accuracy and character segmentation under varying lighting conditions.</li>
+                    <li>Implemented clean, modular code architectures to integrate the machine learning models with the hardware-software processing pipeline.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <span class="project-tag">Frontend Development</span>
+                <h3>Interactive Chess Web Application</h3>
+                <div class="project-tech">AngularJS, JavaScript, HTML5, CSS3</div>
+                <ul>
+                    <li>Engineered a fully operational digital chess application using AngularJS to manage intricate game-state logic, dynamic user caching, and real-time interaction.</li>
+                    <li>Developed a responsive and highly optimized UI layout utilizing modern CSS methodologies, ensuring seamless cross-device compatibility and zero rendering lag.</li>
+                    <li>Applied structured algorithmic paths to handle active component lifecycle hooks, improving DOM rendering speeds and application reliability.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <span class="project-tag">Embedded Systems</span>
+                <h3>Smart Touch Sensor System</h3>
+                <div class="project-tech">Arduino, C, Electronics Hardware</div>
+                <ul>
+                    <li>Designed and prototyped an intelligent touch-sensitive hardware interface module using Arduino microcontrollers to streamline human-machine interfaces.</li>
+                    <li>Wrote clean, event-driven C code to handle hardware execution interrupts, eliminate signal bouncing, and minimize processing latency.</li>
+                    <li>Orchestrated rigorous hardware-in-the-loop (HIL) simulation testing cycles to validate electrical integrity and memory layout consistency under load.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <div class="timeline-details">
+                    <h3>G. Pullaiah College of Engineering and Technology</h3>
+                    <p>Bachelor of Technology (B.Tech) — Electronics & Communication Engineering</p>
+                </div>
+                <div class="timeline-meta">
+                    <span class="timeline-date">2022 — 2026</span><br>
+                    <span class="timeline-score">CGPA: 7.80 / 10.0</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-details">
+                    <h3>District Level Training Center / ITI - Kurnool</h3>
+                    <p>Technical Training / ITI</p>
+                </div>
+                <div class="timeline-meta">
+                    <span class="timeline-date">2020 — 2022</span><br>
+                    <span class="timeline-score">Percentage: 93% (9.3 / 10.0)</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-details">
+                    <h3>KVR Memorial Junior College</h3>
+                    <p>Intermediate (MPC)</p>
+                </div>
+                <div class="timeline-meta">
+                    <span class="timeline-date">2018 — 2020</span><br>
+                    <span class="timeline-score">GPA: 6.07 / 10.0</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-details">
+                    <h3>Z P High School</h3>
+                    <p>Secondary School Certificate (SSC)</p>
+                </div>
+                <div class="timeline-meta">
+                    <span class="timeline-date">Passed 2018</span><br>
+                    <span class="timeline-score">GPA: 9.2 / 10.0</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="https://linkedin.com/in/vemula-narayana-22a735325" target="_blank">LinkedIn</a>
+            <a href="https://github.com/vnarayana569-coder" target="_blank">GitHub</a>
+            <a href="mailto:vnarayana569@gmail.com">Email</a>
+        </div>
+        <p>&copy; 2026 Vemula Narayana. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
